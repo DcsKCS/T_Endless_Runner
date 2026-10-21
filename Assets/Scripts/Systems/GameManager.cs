@@ -82,10 +82,8 @@ public class GameManager : MonoBehaviour
         isGameOver = false;
         IsPaused = false;
         isResuming = false;
-
-        Time.timeScale = 1f;
-
         LoadGameScene();
+        Time.timeScale = 1f;
     }
 
 
@@ -225,7 +223,7 @@ public class GameManager : MonoBehaviour
         IsPaused = false;
         isResuming = false;
         loadManager.LoadMenuScene();
-        Time.timeScale = 1f; 
+        Time.timeScale = 1f;
     }
     public void LoadGameScene()
     {
