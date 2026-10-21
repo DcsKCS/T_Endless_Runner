@@ -37,11 +37,19 @@ Tracks used:
 - Countryside
 
 
-FONT
-====
+FONTS
+=====
 
-Liberation Sans
+Patrick Hand
+Author: Patrick Wagesreiter
+Source: Google Fonts (https://fonts.google.com/specimen/Patrick+Hand)
+License: SIL Open Font License Version 1.1
+Copyright (c) 2010-2012, Patrick Wagesreiter (mail@patrickwagesreiter.at), with Reserved Font Name "Patrick Hand".
 
+
+Liberation Sans (TextMesh Pro Default)
+Author: Red Hat, Inc. / Google Corporation
+License: SIL Open Font License Version 1.1
 Copyright (c) 2012 Red Hat, Inc.
 with Reserved Font Name Liberation.
 

@@ -1,518 +1,348 @@
 # 2D Endless Runner Template
 
-A beginner-friendly 2D Endless Runner template for Unity.
+A beginner-friendly, fully customizable 2D Endless Runner template for Unity.
 
-The template is designed to be easy to customize through the Unity Inspector without requiring changes to the core gameplay code.
+The template is designed to be modular and easy to configure via the Unity Inspector without requiring changes to the core gameplay code.
 
-\---
+---
 
-## 1\. Requirements
+## 1. Requirements
 
-* Unity 6000.3.23f1
-* Universal Render Pipeline (URP)
-* Unity Input System
+* **Unity Version**: Unity 6 (`6000.3.23f1` or newer)
+* **Render Pipeline**: Universal Render Pipeline (URP)
+* **Input**: Unity Input System (`com.unity.inputsystem`)
+* **Text**: TextMesh Pro (`com.unity.textmeshpro`)
 
-The project was developed and tested with the Unity version listed above.
+---
 
-\---
+## 2. Quick Start
 
-## 2\. Quick Start
-
-### Run the Demo
+### Running the Demo
 
 1. Open the project in Unity.
 2. Open the Demo scene:
+   `Assets/Scenes/Demo.unity`
+3. Press **Play** in the Unity Editor.
+4. Click **Start** on the Main Menu to begin gameplay.
 
-   `Assets/Scenes/`
-3. Adjusting `Game Manager` ( In `---Systems---` Obj)
-4. Press **Play**.
-5. Click **Start** to begin the game.
+> [!NOTE]
+> The Demo scene is fully pre-configured. No additional setup is required to run and test the included Demo.
 
-The Demo scene is already configured. No additional Inspector setup is required to run the included Demo.
+---
 
-\---
+## 3. Gameplay Controls
 
-## 3\. Controls Gameplay
-
-* **Space**/**LMB** — Jump 
+* **Space** / **Left Mouse Button (LMB)** — Jump / Multi-jump
 * **ESC** — Pause / Resume
 
-The Player uses Unity's Input System.
+Controls are managed using Unity's new Input System via `Assets/Settings/PlayerInput.inputactions`.
 
-\---
+---
 
-## 4\. Project Structure
+## 4. Project Structure
 
 ```text
 Assets/
 ├── Ani/
-│   ├── BackGround/
-│   ├── Coins/
-│   ├── Obstacle/
-│   ├── Player/
-│   └── UI/
+│   ├── BackGround/        # Background artwork and parallax layers
+│   ├── Coins/             # Coin sprite animations
+│   ├── Obstacle/          # Obstacle sprites
+│   ├── Player/            # Player character sprite animations
+│   └── UI/                # UI icons, buttons, and frames
 │
 ├── Audio/
-│   ├── Music/
-│   └── SFX/
+│   ├── Music/             # Background music tracks (.mp3)
+│   └── SFX/               # Sound effects (.wav, .mp3)
 │
-├── Fonts/
+├── Fonts/                 # Font assets and TextMesh Pro font assets
 │
 ├── Prefabs/
-│   ├── Coins/
-│   ├── Environments/
-│   ├── Obstacle/
-│   ├── Pattern/
-│   ├── Scene/
-│   │   ├── Scene\_Menu
-│   │   └── Scene\_Game
-│   ├── Systems/
-│   └── UI/
+│   ├── Coins/             # Coin prefabs
+│   ├── Environments/      # Parallax background and PatternPool prefabs
+│   ├── Obstacle/          # Individual obstacle prefabs
+│   ├── Pattern/           # Composite pattern prefabs (obstacle groupings)
+│   ├── Scene/             # Scene controller prefabs (Scene_Menu, Scene_Game)
+│   ├── Systems/           # System prefabs (Audio manager, etc.)
+│   ├── UI/                # Reusable UI prefabs (Settings popup, etc.)
+│   └── Player.prefab      # Player character prefab
 │
 ├── Scenes/
-│   └── Demo
+│   └── Demo.unity         # Main gameplay and demo scene
 │
 ├── Scripts/
-│   ├── Environment/
-│   │   └── PatternPool/
-│   ├── GamePlay/
-│   ├── Scene/
-│   ├── Systems/
-│   └── UI/
+│   ├── Environment/       # Parallax background and pattern pooling scripts
+│   ├── GamePlay/          # Player controller, coin collection, and coin data
+│   ├── Scene/             # Scene UI controllers (Scene_Menu, Scene_Game)
+│   ├── Systems/           # Core managers (GameManager, Audio, Coins, Difficulty)
+│   └── UI/                # Settings UI, loading animations
 │
-└── Settings/
-    └── Scenes/
+└── Settings/              # URP assets, audio mixer, input actions
 ```
 
-### Folder Overview
+> [!TIP]
+> In your project's folder hierarchy, the environment scripts may be located under `Assets/Scripts/Enviironment/`. Both refer to the environment and pooling logic.
 
-|Folder|Purpose|
-|-|-|
-|`Ani/`|Artwork and animation assets|
-|`Audio/`|Music and sound effects|
-|`Fonts/`|Font assets|
-|`Prefabs/`|Reusable game objects and systems|
-|`Prefabs/Pattern/`|Gameplay pattern prefabs|
-|`Prefabs/Scene/`|Scene controller prefabs|
-|`Prefabs/UI/`|Reusable UI prefabs|
-|`Scenes/`|Demo scene|
-|`Scripts/`|Gameplay and system scripts|
-|`Settings/`|Project settings assets|
+---
 
-\---
+## 5. Architecture & Scene Setup
 
-## 5\. Scene Setup
+The template uses a clean **Single-Scene Architecture**:
 
-The project contains one Demo scene and two scene controller prefabs.
+* **Demo Scene** (`Assets/Scenes/Demo.unity`): Houses the persistent systems, camera, and environment.
+* Instead of loading separate scene files via `SceneManager.LoadScene`, the `LoadManager` component switches between two pre-configured Prefabs instantiated under the scene root:
+  * **Scene_Menu** (`Assets/Prefabs/Scene/Scene_Menu.prefab`): Controls the Start Menu, Settings modal, and Quit action.
+  * **Scene_Game** (`Assets/Prefabs/Scene/Scene_Game.prefab`): Controls the in-game HUD, countdown timer, pause modal, game over sequence, and score displays.
 
-### Demo Scene
+---
 
-Located in:
+## 6. Player Customization
 
-`Assets/Scenes/`
+### How the Player Works
+The game uses an auto-scrolling runner design:
+* The Player stays in place horizontally while the background and obstacle patterns scroll to the left.
+* The Player controller handles **Jumping**, **Multi-jump** (e.g., Double Jump), landing detection, and animation states.
 
-The Demo scene is the starting point for testing the template.
+### Where to Configure Settings
 
-### Scene\_Menu
+| What to configure | Location | Component / Asset |
+|---|---|---|
+| **Gameplay stats** (Jump Force, Max Jumps, Jump SFX) | `Demo.unity` -> GameObject `--Systems--` | `GameManager` (under `Player` header) |
+| **Ground detection** (Layer mask, Check radius) | `Assets/Prefabs/Player.prefab` | `PlayerController` |
+| **Visuals & Animations** | `Assets/Prefabs/Player.prefab` | `SpriteRenderer`, `Animator` |
+| **Physics & Hitbox** | `Assets/Prefabs/Player.prefab` | `Rigidbody2D`, `CircleCollider2D` |
 
-Located in:
-
-`Assets/Prefabs/Scene/`
-
-`Scene\_Menu` controls the Menu scene functionality, including:
-
-* Start
-* Settings
-* Exit
-
-### Scene\_Game
-
-Located in:
-
-`Assets/Prefabs/Scene/`
-
-`Scene\_Game` controls gameplay-related UI and scene functionality, including:
-
-* Countdown
-* Pause / Resume
-* Game Over
-* Restart
-* Settings
-* Return to Menu
-
-The Demo scene is already configured to use these systems.
-
-\---
-
-## 6\. Player Customization
-
-Player artwork is located in:
-
-`Assets/Ani/Player/`
-
-Player-related prefabs are located in:
-
-`Assets/Prefabs/`
-
-The included Player system supports:
-
-* Movement
-* Jumping
-* Multi jump
-* Jump sound
-
-Gameplay values can be configured through the corresponding Inspector fields.
-
-### Replace the Player Artwork
-
-1. Import your new Player artwork.
-2. Open the Player prefab.
-3. Replace the existing sprites/animation assets.
-4. Keep the required Player components and references.
+### Replacing the Player Artwork
+1. Import your new sprites or sprite sheets into `Assets/Ani/Player/`.
+2. Open `Assets/Prefabs/Player.prefab`.
+3. Replace the assigned sprite on the `SpriteRenderer`.
+4. Update or replace the animations in the Animator Controller (`Assets/Ani/Player/Player/`). Ensure parameter triggers (`Jump`, `Landed`) are preserved.
 5. Save the prefab.
-6. Test the Demo.
 
-The core Player gameplay code does not need to be modified for a normal artwork replacement.
+---
 
-\---
+## 7. Creating Obstacles & Patterns
 
-## 7\. Creating a New Pattern/ Obstacle
+The spawning system uses **Patterns** (pre-arranged groups of obstacles and coins) spawned sequentially by the `PatternPool`.
 
-Located in:
+### Creating a New Obstacle Prefab
+1. Create a 2D GameObject with your sprite (`Assets/Ani/Obstacle/`).
+2. Add a `Collider2D` (e.g. `BoxCollider2D` or `CircleCollider2D`).
+3. **CRITICAL**: Set the GameObject's Tag to **`Obstacle`**. The Player's collision detection checks `collision.gameObject.CompareTag("Obstacle")` to trigger Game Over.
+4. Save the object as a prefab in `Assets/Prefabs/Obstacle/`.
 
-`Assets/Prefabs/Pattern/`
-`Assets/Prefabs/Obstacle/`
+### Creating a New Pattern
+1. In `Assets/Prefabs/Pattern/`, right-click `Pattern.prefab` and select **Create > Prefab Variant**.
+2. Rename the new variant (e.g. `Pattern_003`).
+3. Open the new Pattern variant:
+   * Add, remove, or reposition obstacle and coin prefabs inside the hierarchy.
+   * Adjust **`StartPointOBJ`** to mark where the pattern begins.
+   * Adjust **`EndPointOBJ`** to mark where the pattern ends.
+4. Save the prefab variant.
+5. Open `Assets/Scenes/Demo.unity`, select `--Systems--`, and add your new Pattern prefab to the **`Pattern Prefabs`** list in the `GameManager` component.
 
-A Pattern is a reusable group of obstacles that is spawned by the Pattern system.
+---
 
-### Create a Pattern
+## 8. Pattern Pool & Spawning System
 
-1. Create new Prefab Variant from Pattern prefab.
-2. Rename the new one.
-3. Open it.
-4. Add, remove, or rearrange obstacles.
-5. Position obstacles.
-6. Move End Point Obj and Start Point Obj.
-7. Save the prefab.
-8. Add the new Pattern prefab to the Pattern configuration in `GameManager`.
+The template utilizes an object pooling system to ensure zero runtime garbage collection and smooth gameplay.
 
-### Important
+Configure pool parameters on **`GameManager`** (`--Systems--` in the Demo scene):
 
-Keep the obstacles inside the Pattern hierarchy.
+* **Pattern Prefabs**: Array of all pattern prefabs that can be randomly chosen.
+* **Pool Size Per Type**: Number of instances pre-warmed for each pattern type.
+* **First Spawn X**: The X position where the first pattern appears when starting the game.
+* **Spawn Trigger X**: The X threshold that triggers spawning the next pattern.
+* **Pattern Gap**: Horizontal gap distance between consecutive patterns.
+* **End Point X**: The X threshold where passed patterns are deactivated and recycled back to the pool.
 
-Obstacle positions should be configured relative to the Pattern root.
+---
 
-This allows the Pattern system to move and recycle the complete pattern as one unit.
+## 9. Difficulty Progression
 
-\---
+Game difficulty smoothly scales up obstacle movement speed over time via `DifficultyManager`:
 
-## 8\. Pattern Pool
+* **Start Speed**: Initial movement speed of patterns and obstacles.
+* **Max Speed**: Maximum speed the game will reach.
+* **Difficulty Time**: Duration (in seconds) it takes to ramp from Start Speed to Max Speed.
 
-The template uses object pooling for gameplay Patterns.
+Adjust these values on the **`GameManager`** component in the Demo scene.
 
-The Pattern Pool creates reusable Pattern instances instead of continuously creating and destroying Pattern objects during gameplay.
+---
 
-Pool-related scripts are located in:
+## 10. Coins & High Score System
 
-`Assets/Scripts/Environment/PatternPool/`
+Coins are collected during runs to accumulate score and compete for a high score:
 
-The pool size and Pattern configuration can be adjusted through the appropriate Inspector settings.
+* **Coin Prefabs**: Located in `Assets/Prefabs/Coins/`.
+* **Coin Data (ScriptableObject)**: Located in `Assets/Scripts/GamePlay/Coin_001.asset`.
+  * `Value`: Points awarded when collected.
+  * `Animator`: Coin spinning/idle animation controller.
+  * `Collect SFX`: Audio played upon collection.
+* **High Score**: Automatically saved and loaded from `PlayerPrefs` under the key `"HighScore"`.
 
-\---
+### Creating a New Coin Type
+1. Right-click in the Project window and select **Create > Game > Coin Data**.
+2. Assign the coin value, animator controller, and collection SFX.
+3. Create a Prefab Variant of `Coin.prefab`, assign your new `CoinData` asset, and place it in your patterns.
 
-## 9\. Difficulty
+---
 
-Difficulty settings are configured through `GameManager`.
+## 11. Parallax Background
 
-Available settings include:
+The infinite parallax background scrolls multiple layers at different speeds:
 
-### Start Speed
+* **Artwork**: `Assets/Ani/BackGround/`.
+* **Prefab**: `Assets/Prefabs/Environments/BackGround.prefab`.
+* **Script**: `ParallaxBackground.cs`.
 
-The initial obstacle movement speed.
+### Customizing Background Layers
+1. Open `Assets/Prefabs/Environments/BackGround.prefab`.
+2. In the `ParallaxBackground` component, configure the `Layers` list:
+   * **Sprite**: Assign the layer Transform.
+   * **Speed**: Set the horizontal scrolling speed (distant layers should have lower speeds, foreground layers higher speeds).
 
-### Maximum Speed
+---
 
-The maximum obstacle movement speed.
+## 12. Audio System
 
-### Difficulty Time
+Audio is managed by `AudioManager.cs` via Unity's `AudioMixer` (`Assets/Settings/Setting.mixer`):
 
-The amount of gameplay time used to progress from the starting speed toward the maximum speed.
+* **Background Music (BGM)**:
+  * Playlist configured in `GameManager` (`Bgm Playlist`).
+  * Supports two playback modes: **Sequential** or **Random**.
+* **Sound Effects (SFX)**:
+  * Jump SFX (configured on `GameManager`).
+  * Coin Pickup SFX (configured on `CoinData`).
+  * Game Over SFX (configured on `GameManager`).
+* **Volume Controls**: Master, Music, and SFX volume sliders in the Settings panel save automatically to `PlayerPrefs`.
 
-Adjust these values to control the overall difficulty curve.
+---
 
-\---
+## 13. UI System
 
-## 10\. Coins
+The UI is built with TextMesh Pro and Unity UI:
 
-Coin-related assets are located in:
+* **Main Menu** (`Scene_Menu.prefab`): Start game, open Settings, quit.
+* **Gameplay HUD & Panels** (`Scene_Game.prefab`):
+  * Countdown timer (3-second start countdown)
+  * Live coin counter and high-score display
+  * Pause / Resume modal
+  * Game Over screen with smooth pop-in animation, restart button, and return-to-menu button
+* **Settings Modal** (`Assets/Prefabs/UI/Setting.prefab`): Accessible from both the Main Menu and Pause Menu.
 
-`Assets/Ani/Coins/`
+---
 
-Coin prefabs are located in:
+## 14. Persistent Settings (PlayerPrefs)
 
-`Assets/Prefabs/Coins/`
+The template saves configuration persistently between sessions using `PlayerPrefs`:
 
-The included system supports:
+| Key | Type | Description |
+|---|---|---|
+| `MasterVolume` | `float` | Master volume level (0.0001 to 1.0) |
+| `BGMVolume` | `float` | Background music volume level (0.0001 to 1.0) |
+| `SFXVolume` | `float` | Sound effects volume level (0.0001 to 1.0) |
+| `HighScore` | `int` | Player's all-time highest coin score |
 
-* Coin collection
-* Coin value
-* Collection sound
-* Coin animation
-* Score/high-score related UI
+---
 
-Coin configuration can be adjusted through the corresponding Coin/Game settings.
+## 15. Input Configuration
 
-\---
+The template uses Unity's new Input System (`Assets/Settings/PlayerInput.inputactions`).
 
-## 11\. Background
+### Default Action Bindings
 
-Background artwork is located in:
+* **Player Map**:
+  * `Jump`: `<Keyboard>/space`, `<Mouse>/leftButton`
+* **UI Map**:
+  * `ESC`: `<Keyboard>/escape` (Toggles Pause / Resume)
 
-`Assets/Ani/BackGround/`
+To add gamepad or mobile touch bindings, open `PlayerInput.inputactions` in the Unity Editor and add bindings to the `Player/Jump` action.
 
-The template includes a parallax background setup.
+---
 
-### Replace the Background
-
-1. Prepare your background artwork.
-2. Import the artwork into the project.
-3. Replace the existing background sprites/layers.
-4. Assign the required layers to the parallax system.
-5. Adjust the layer speed values.
-6. Test the result in the Demo scene.
-
-The background system is designed so that different layers can use different movement speeds.
-
-\---
-
-## 12\. Audio
-
-Audio assets are located in:
+## 16. Game Flow Architecture
 
 ```text
-Assets/Audio/
-├── Music/
-└── SFX/
+               Demo Scene (Assets/Scenes/Demo.unity)
+                               │
+                      LoadManager Starts
+                               │
+                               ▼
+               Main Menu (Scene_Menu.prefab)
+                               │ [Click Start]
+                               ▼
+                        Loading Screen
+                               │ (Initializes Pattern Pool & resets state)
+                               ▼
+                   Game Scene (Scene_Game.prefab)
+                               │
+                        3-Second Countdown
+                               │
+                               ▼
+                           Gameplay
+                   (Player Jumps, Patterns Spawn)
+                     │                      │
+           [Press ESC / Pause]       [Hit Obstacle]
+                     │                      │
+                     ▼                      ▼
+                Pause Menu              Game Over
+              (Resume / Home)        (Restart / Home)
 ```
 
-The template supports:
+---
 
-* Background music
-* Sound effects
-* Master volume
-* Music volume
-* SFX volume
-* Saved audio settings
+## 17. Customization Workflow Checklist
 
-### Replace Music or SFX
+When reskinning or creating a brand new runner game from this template:
 
-1. Import your audio file.
-2. Select the corresponding settings/system object.
-3. Replace the assigned `AudioClip`.
-4. Save the relevant prefab or scene.
-5. Test the Demo.
+1. [ ] **Player Visuals**: Replace sprites in `Assets/Ani/Player/` and update `Assets/Prefabs/Player.prefab`.
+2. [ ] **Player Physics & Jumps**: Adjust `Jump Force` and `Max Jump Count` on `GameManager` (`--Systems--` in Demo scene).
+3. [ ] **Background Art**: Replace layers in `Assets/Prefabs/Environments/BackGround.prefab`.
+4. [ ] **Obstacles**: Create obstacle prefabs in `Assets/Prefabs/Obstacle/` and ensure the tag is set to `"Obstacle"`.
+5. [ ] **Patterns**: Create pattern variants in `Assets/Prefabs/Pattern/` and register them in `GameManager`.
+6. [ ] **Coins**: Customize `CoinData` ScriptableObjects for custom score values and sounds.
+7. [ ] **Difficulty Curve**: Tune `Start Speed`, `Max Speed`, and `Difficulty Time` on `GameManager`.
+8. [ ] **Audio & Music**: Assign your tracks to the `Bgm Playlist` and SFX fields in `GameManager`.
 
-\---
+---
 
-## 13\. UI
+## 18. Third-Party Notices
 
-UI artwork is located in:
+All third-party assets (audio, fonts) and their respective licenses are documented in:
 
-`Assets/Ani/UI/`
+* `Third-Party Notices.txt`
 
-UI prefabs are located in:
+---
 
-`Assets/Prefabs/UI/`
+## 19. AI Content Disclosure
 
-The included UI supports:
+Information regarding AI assistance and generated assets is documented in:
 
-* Main Menu
-* Settings
-* Pause
-* Resume
-* Game Over
-* Restart
-* Return to Menu
-* Countdown
+* `AI-Content.md`
 
-The included UI is already configured for the Demo.
+---
 
-When replacing UI artwork, keep the existing UI hierarchy, components, and references unless you understand the corresponding system dependencies.
+## 20. Troubleshooting & FAQ
 
-\---
+### The game does not start or screen is blank
+* Ensure you opened `Assets/Scenes/Demo.unity`.
+* Check that the `LoadManager` component in the scene has references to `Scene_Menu.prefab`, `Scene_Game.prefab`, and `Loading`.
 
-## 14\. Settings
-
-The template includes settings for audio and gameplay systems.
-
-Settings are designed to be adjusted through the Inspector where possible.
-
-PlayerPrefs is used for persistent settings such as saved audio values and high score data.
-
-\---
-
-## 15\. Input System
-
-The template uses Unity's Input System.
-
-The project contains separate input actions for gameplay and UI.
-
-### Default Controls
-
-```text
-Gameplay
-Space  -> Jump
-
-UI
-ESC    -> Pause / Resume
-```
-
-If you want to change the controls, edit the project's Input Actions asset and update the corresponding bindings.
-
-\---
-
-## 16\. Game Flow
-
-The included Demo follows this flow:
-
-```text
-Demo Scene
-    ↓
-Main Menu
-    ↓
-Start
-    ↓
-Loading / Initialization
-    ↓
-Countdown
-    ↓
-Gameplay
-    ↓
-Pause / Resume
-    ↓
-Game Over
-    ↓
-Restart or Return to Menu
-```
-
-The gameplay input is disabled during appropriate loading, countdown, pause, and game-over states.
-
-\---
-
-## 17\. Customization Workflow
-
-For a typical new project, the recommended workflow is:
-
-### Change the Player
-
-`Assets/Ani/Player/`
-
-Replace the Player artwork and animations.
-
-### Change the Background
-
-`Assets/Ani/BackGround/`
-
-Replace the background layers and adjust parallax speeds.
-
-### Add Obstacles
-
-`Assets/Prefabs/Obstacle/`
-
-Create or modify obstacle prefabs.
-
-### Create Patterns
-
-`Assets/Prefabs/Pattern/`
-
-Duplicate an existing Pattern and create a new obstacle arrangement.
-
-### Change Difficulty
-
-Configure the difficulty values through `GameManager`.
-
-### Change Music / SFX
-
-`Assets/Audio/Music/`
-
-`Assets/Audio/SFX/`
-
-Replace the assigned audio clips.
-
-\---
-
-## 18\. Third-Party Assets
-
-Third-party assets and their corresponding licenses are documented in:
-
-`Third-Party Notices.txt`
-
-Please review the included notices before redistributing the project.
-
-\---
-
-## 19\. AI Content Disclosure
-
-Background artwork was generated using ChatGPT and subsequently edited, refined, resized, and prepared for use as background/parallax artwork.
-
-The Player sprites, UI buttons, and other original artwork were created manually using Aseprite and were not AI-generated.
-
-The source code was written by the developer. ChatGPT was used as a development assistance tool for debugging and troubleshooting during development. Code was reviewed, modified, and integrated by the developer.
-
-Additional AI/licensing information is documented in:
-
-`AI-Content.md`
-
-\---
-
-## 20\. Support / Troubleshooting
-
-### The Demo does not start correctly
-
-Make sure you opened the included Demo scene from:
-
-`Assets/Scenes/`
-
-and that you are using the recommended Unity version.
-
-### Patterns do not appear
-
-Check that:
-
-* Pattern prefabs are assigned to the Pattern configuration.
-* The Pattern Pool is configured.
-* The Demo scene contains the required gameplay systems.
-* The Pattern prefabs contain their required child objects.
-
-### Audio does not play
-
-Check that:
-
-* The required AudioClips are assigned.
-* Audio volume settings are not set to zero.
-* The required audio system references are configured.
+### Player does not die when hitting an obstacle
+* Verify that your obstacle has a `Collider2D` component (with `Is Trigger` unchecked).
+* Ensure the obstacle GameObject has its Tag set to **`Obstacle`**.
 
 ### Player does not jump
+* Ensure the Jump key is pressed (`Space` or `Left Mouse Button`).
+* Check that `Ground Check` on `Player.prefab` is pointing to the ground detection transform and that `Ground Layer` matches your ground collision layer.
+* Check that `Jump Force` in `GameManager` is set to a value greater than 0.
 
-Check that:
+### Patterns do not spawn
+* Verify that `Pattern Prefabs` in `GameManager` contains at least one assigned prefab and no empty elements.
+* Check that each Pattern prefab contains `StartPointOBJ` and `EndPointOBJ` child objects.
 
-* The Player Input Actions are enabled.
-* The Jump action has a valid binding.
-* The Player has the required Rigidbody2D and gameplay components.
+---
 
-\---
+## 21. License
 
-## 21\. License
-
-This template contains original artwork, code, and third-party assets.
-
-Original project code and original artwork are provided as part of this template according to the license and terms under which this asset is distributed.
-
-Third-party assets remain subject to their respective licenses.
-
-See:
-
-`Third-Party Notices.txt`
-
-for third-party asset and license information.
-
+This project template is distributed under the terms of the project repository license. Third-party assets remain subject to their respective licenses as detailed in `Third-Party Notices.txt`.
