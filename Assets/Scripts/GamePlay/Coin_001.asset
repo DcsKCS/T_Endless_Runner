@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e751fb80d2eb0164f9e0d2296a5f8611, type: 3}
+  m_Name: Coin_001
+  m_EditorClassIdentifier: Assembly-CSharp::CoinData
+  value: 1
+  animator: {fileID: 9100000, guid: 38a239c7f9b63904ca1edbc1dfe6f69f, type: 2}
+  collectSFX: {fileID: 8300000, guid: 493bace88e2af4543a5bc81da96a85bd, type: 3}

@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!78 &1
+TagManager:
+  serializedVersion: 3
+  tags:
+  - Obstacle
+  layers:
+  - Default
+  - TransparentFX
+  - Ignore Raycast
+  - Player
+  - Water
+  - UI
+  - Obstacle
+  - Ground
+  - BackGround
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  m_SortingLayers:
+  - name: Default
+    uniqueID: 0
+    locked: 0
+  - name: BackGround
+    uniqueID: 3361825495
+    locked: 0
+  - name: Player
+    uniqueID: 3832219823
+    locked: 0
+  - name: Obstacle
+    uniqueID: 964469139
+    locked: 0
+  - name: Coin
+    uniqueID: 1014685251
+    locked: 0
+  - name: Ground
+    uniqueID: 917936861
+    locked: 0
+  m_RenderingLayers:
+  - Default
