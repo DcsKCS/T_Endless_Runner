@@ -25,12 +25,13 @@ public class LoadManager : MonoBehaviour
     private IEnumerator LoadScene(GameObject scenePrefab)
     {
         turnOnLoadingScene();
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSecondsRealtime(0.5f);
         if (currentScene != null)
         {
             Destroy(currentScene);
         }
         currentScene = Instantiate(scenePrefab, sceneRoot.transform);
+        Time.timeScale = 1f;
     }
     public void turnOnLoadingScene()
     {
