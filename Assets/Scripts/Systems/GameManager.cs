@@ -83,7 +83,6 @@ public class GameManager : MonoBehaviour
         IsPaused = false;
         isResuming = false;
         LoadGameScene();
-        Time.timeScale = 1f;
     }
 
 
@@ -261,6 +260,10 @@ public class GameManager : MonoBehaviour
     public void AddCoin(int value)
     {
         coinManager.AddCoin(value);
+    }
+    public void ResetCoins()
+    {
+        coinManager.ResetCoins();
     }
 
     /*=======================================InputAction Management=======================================*/

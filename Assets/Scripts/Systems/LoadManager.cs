@@ -21,6 +21,7 @@ public class LoadManager : MonoBehaviour
     public void LoadGameScene()
     {
         StartCoroutine(LoadScene(gameScene));
+        GameManager.Instance.ResetCoins();
     }
     private IEnumerator LoadScene(GameObject scenePrefab)
     {
