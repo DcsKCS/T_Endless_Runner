@@ -11,7 +11,6 @@ public class AudioManager : MonoBehaviour
     {
         AudioSettings = GameManager.Instance.GetAudioSettings();
         GameManager.Instance.GameOver += OnGameOver;
-        PlayBGM();
     }
     private void OnDestroy()
     {

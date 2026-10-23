@@ -23,6 +23,12 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         inputActions.Player.Enable();
+        StartCoroutine(BGMDelay());
+    }
+    private IEnumerator BGMDelay()
+    {
+        yield return new WaitForSecondsRealtime(0.5f);
+        PlayBGM();
     }
 
     /*=======================================Game State Management=======================================*/
